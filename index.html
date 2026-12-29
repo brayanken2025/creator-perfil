@@ -53,7 +53,6 @@
         </div>
         <div class="notification-message">
           <p class="notification-text"></p>
-          <span class="notification-meta"></span>
         </div>
       </div>
     </div>
@@ -134,13 +133,8 @@
     .notification-text {
       font-size: 13px;
       color: #333;
-      margin: 0 0 4px 0;
+      margin: 0;
       line-height: 1.4;
-    }
-    
-    .notification-meta {
-      font-size: 11px;
-      color: #888;
     }
     
     .hidden {
@@ -213,9 +207,9 @@
       
       // Notification content and logic
       const notificationContents = [
-        { text: 'Plano mensal assinado', meta: 'Histórico de assinaturas' },
-        { text: 'Conteúdo completo desbloqueado', meta: 'Histórico de acessos' },
-        { text: '3 pessoas visualizaram esta página', meta: 'Histórico de visitas' }
+        'Alguém assinou o plano mensal',
+        'Alguém desbloqueou o conteúdo completo',
+        '3 pessoas visualizaram esta página'
       ];
       
       const shownNotifications = [];
@@ -271,11 +265,8 @@
           shownNotifications.shift();
         }
         
-        const content = notificationContents[contentIndex];
-        
-        notification.querySelector('.notification-text').textContent = content.text;
-        notification.querySelector('.notification-meta').textContent = content.meta;
-        
+        notification.querySelector('.notification-text').textContent = notificationContents[contentIndex];
+
         document.querySelector('.activity-notifications').appendChild(notification);
         notification.classList.remove('hidden');
         

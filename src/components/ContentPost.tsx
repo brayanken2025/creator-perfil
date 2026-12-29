@@ -46,58 +46,16 @@ const ContentPost: React.FC<ContentPostProps> = ({ date, imageUrl, profileImage,
           </div>
           
           {/* Post Content */}
-          <div className="mt-3 relative w-full max-w-[560px]">
-            {type === 'image' ? (
-              <div className="relative w-full">
-                <img 
-                  src={imageUrl} 
-                  alt="Post content" 
-                  className="block w-full h-auto rounded-lg object-contain"
-                />
-                {hasWatermark && (
-                  <span className="watermark text-white text-2xl font-semibold tracking-tight">Creator</span>
-                )}
-              </div>
-            ) : (
-              <div className="relative rounded-lg overflow-hidden w-full">
-                {/* Video thumbnail with play button overlay */}
-                <div className="relative">
-                  <img 
-                    src={imageUrl} 
-                    alt="Video thumbnail" 
-                    className="block w-full h-auto object-contain"
-                  />
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="bg-black bg-opacity-50 rounded-full p-4">
-                      <svg 
-                        xmlns="http://www.w3.org/2000/svg" 
-                        fill="white" 
-                        viewBox="0 0 24 24" 
-                        stroke="white" 
-                        className="w-10 h-10"
-                      >
-                        <path 
-                          strokeLinecap="round" 
-                          strokeLinejoin="round" 
-                          strokeWidth={2} 
-                          d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" 
-                        />
-                        <path 
-                          strokeLinecap="round" 
-                          strokeLinejoin="round" 
-                          strokeWidth={2} 
-                          d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" 
-                        />
-                      </svg>
-                    </div>
-                  </div>
-                  {hasWatermark && (
-                    <span className="watermark text-white text-2xl font-semibold tracking-tight">Creator</span>
-                  )}
-                </div>
-              </div>
+          <div className="mt-3 relative w-full max-w-[560px] rounded-lg overflow-hidden">
+            <img
+              src={imageUrl}
+              alt={type === 'image' ? 'Post content' : 'Video thumbnail'}
+              className="block w-full h-auto object-contain blur-sm"
+            />
+            {hasWatermark && (
+              <span className="watermark text-white text-2xl font-semibold tracking-tight">Creator</span>
             )}
-            
+
             {/* Lock overlay */}
             <div className="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center rounded-lg">
               <div className="text-white flex flex-col items-center">
