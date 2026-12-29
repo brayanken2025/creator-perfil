@@ -121,9 +121,9 @@ const ContentPreview: React.FC = () => {
           sem cobrança recorrente e sem renovação.
         </p>
         <div className="space-y-3 max-w-2xl mx-auto">
-          <div className="text-center">
-            <span className="block text-gray-400 text-lg">De <s>197</s></span>
-            <span className="block text-3xl max-[410px]:text-[7.3vw] font-bold text-primary-400">Por 97 pesos mexicanos</span>
+          <div className="text-center text-3xl max-[410px]:text-[7.3vw]">
+            <span className="block text-gray-400">De <s>$197 MXN</s></span>
+            <span className="block font-bold text-primary-400">por $97 MXN</span>
             <p className="text-sm text-gray-500 mt-1">pagamento único • acesso para sempre</p>
           </div>
           <button type="button" disabled className="btn-gradient disabled:cursor-not-allowed">
