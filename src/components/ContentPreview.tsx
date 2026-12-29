@@ -29,7 +29,7 @@ const ContentPreview: React.FC = () => {
       date: 'Ontem',
       imageUrl: '/preview-referencia.webp',
       profileImage: profileImage,
-      hasWatermark: true,
+      hasWatermark: false,
       type: 'image'
     },
     {
@@ -37,7 +37,7 @@ const ContentPreview: React.FC = () => {
       date: 'Há 2 dias',
       imageUrl: '/preview-referencia.webp',
       profileImage: profileImage,
-      hasWatermark: true,
+      hasWatermark: false,
       type: 'image'
     },
     {
@@ -45,7 +45,7 @@ const ContentPreview: React.FC = () => {
       date: 'Há 4 dias',
       imageUrl: '/preview-referencia.webp',
       profileImage: profileImage,
-      hasWatermark: true,
+      hasWatermark: false,
       type: 'video'
     },
   ];
