@@ -116,14 +116,14 @@ const ContentPreview: React.FC = () => {
       
       <div className="mt-8 pb-4">
         <h2 className="text-xl font-bold mb-2 text-center">DESBLOQUEAR CONTEÚDOS:</h2>
-        <p className="text-center text-gray-600 max-w-2xl mx-auto mb-4">
-          Acesso vitalício completo, em pagamento único. Sem plano mensal,
+        <p className="text-center text-gray-600 max-w-2xl lg:max-w-5xl mx-auto mb-4">
+          Acesso vitalício completo, pagamento único, sem plano mensal,
           sem cobrança recorrente e sem renovação.
         </p>
         <div className="space-y-3 max-w-2xl mx-auto">
           <div className="text-center">
-            <span className="text-gray-400 line-through text-lg mr-2">De $197 MXN</span>
-            <span className="text-3xl font-bold text-primary-400">por $97 MXN</span>
+            <span className="block text-gray-400 text-lg">De <s>197</s></span>
+            <span className="block text-3xl max-[410px]:text-[7.3vw] font-bold text-primary-400">Por 97 pesos mexicanos</span>
             <p className="text-sm text-gray-500 mt-1">pagamento único • acesso para sempre</p>
           </div>
           <button type="button" disabled className="btn-gradient disabled:cursor-not-allowed">
