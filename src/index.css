@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans;
+  }
+}
+
+@layer components {
+  .btn-gradient {
+    @apply bg-gradient-to-r from-[#ff7e5f] to-[#feb47b] text-white font-medium rounded-full py-3 px-6 flex justify-between items-center w-full max-w-2xl mx-auto transition-all duration-300 cursor-pointer;
+  }
+  
+  .btn-gradient:hover {
+    @apply from-[#ffa07a] to-[#ffcc99];
+  }
+  
+  .text-hidden {
+    @apply overflow-hidden max-h-12 transition-all duration-300;
+  }
+  
+  .text-hidden.expanded {
+    @apply max-h-96;
+  }
+  
+  .profile-photo {
+    @apply rounded-full border-4 border-white shadow-lg overflow-hidden z-10 relative w-32 h-32 sm:w-40 sm:h-40;
+  }
+  
+  .social-button {
+    @apply hidden;
+  }
+}
