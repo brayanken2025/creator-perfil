@@ -35,7 +35,7 @@ const ProfileInfo: React.FC = () => {
         {/* Bio with Read More toggle */}
         <div className="mt-3 mb-8 sm:mb-10">
           <p className={`text-hidden ${bioExpanded ? 'expanded' : ''}`}>
-            ✨ Oi amor, sou a Adriana. Se você chegou até aqui, é porque quer algo sem enrolação, né? Aqui não tem filtro, nem joguinho é conteúdo adulto REAL, sem censura e com aquele toque que só eu sei dar 😏💌 Respondo rapidinho e trato com atenção… e o resto? Você vai ter que descobrir lá dentro. 💋 Assina agora e vem direto pro que interessa.
+            ✨ Oi amor, sou a Adriana — de verdade, sem personagem e sem enrolação. Aqui é o meu conteúdo adulto completo, direto comigo: o que eu não posto nas redes, meus bastidores e meu chat privado. 😏💌 Pagamento único, sem mensalidade, e o acesso libera na hora que o pagamento confirma. Respondo rapidinho e trato com atenção… o resto você descobre lá dentro. 💋
           </p>
           <button 
             onClick={toggleBio} 

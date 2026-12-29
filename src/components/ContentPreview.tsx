@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import ContentPost from './ContentPost';
 import PlanComparison from './PlanComparison';
-import { ChevronDown, UserCheck, Lock, Star, Mic, Eye } from 'lucide-react';
+import { ChevronDown, UserCheck, Lock, Star, Mic, Eye, EyeOff } from 'lucide-react';
 
 const ContentPreview: React.FC = () => {
   const profileImage = '/avatar-feed.webp';
@@ -48,42 +48,48 @@ const ContentPreview: React.FC = () => {
       hasWatermark: false,
       type: 'video'
     },
-  ];
+  ] as const;
 
   const faqItems = [
     {
       icon: UserCheck,
-      color: 'orange',
+      colorClasses: 'bg-orange-100 text-orange-500',
       question: 'Você é de verdade?',
-      answer: 'Sim! Eu sou 100% real. Depois do pagamento, confiro pessoalmente seu e-mail para liberar seu acesso completo e adicionar você à minha lista VIP.'
+      answer: 'Sou eu mesma, a Adriana. As fotos e os vídeos aqui são meus, e o chat privado é direto comigo — sem personagem, sem equipe fingindo ser eu. Se você chegou até aqui, é porque quer o meu conteúdo de verdade, e é isso que você encontra lá dentro.'
     },
     {
       icon: Lock,
-      color: 'blue',
+      colorClasses: 'bg-blue-100 text-blue-500',
       question: 'Após pagar, vou receber o acesso mesmo?',
-      answer: 'Sim! Assim que o pagamento for confirmado, você recebe o acesso no seu e-mail. É rápido, seguro e sem enrolação.'
+      answer: 'Vai. O processo é simples: você informa só seu nome e telefone, gera o pagamento e, assim que ele é confirmado, o acesso é liberado na hora — enviado para o seu WhatsApp e também por redirecionamento aqui na página. Confira se o número do telefone está certinho antes de pagar, porque é para ele que o acesso chega.'
     },
     {
       icon: Star,
-      color: 'purple',
+      colorClasses: 'bg-purple-100 text-purple-500',
       question: 'Você faz conteúdo exclusivo?',
-      answer: 'Sim! No plano vitalício, além dos conteúdos exclusivos, também preparo materiais personalizados para quem é VIP. Tudo feito com muito carinho.'
+      answer: 'Faço. No acesso vitalício você desbloqueia todo o conteúdo já postado, os bastidores exclusivos que eu não posto nas redes e o meu chat privado. É o material completo, sem borrão e sem censura de rede social.'
     },
     {
       icon: Mic,
-      color: 'green',
+      colorClasses: 'bg-green-100 text-green-500',
       question: 'Você fala meu nome nos conteúdos?',
-      answer: 'Sim! Para quem adquire o plano VIP, posso gravar vídeos ou fazer chamadas (vídeo ou áudio) dizendo seu nome e trocando ideia de forma carinhosa.'
+      answer: 'No chat privado, sim: você pode me pedir e a gente combina diretamente um conteúdo personalizado falando o seu nome. É só chamar no privado depois que seu acesso for liberado.'
     },
     {
       icon: Eye,
-      color: 'red',
+      colorClasses: 'bg-red-100 text-red-500',
       question: 'Posso ver o conteúdo antes de pagar?',
-      answer: 'Não. Para manter a exclusividade e a segurança dos assinantes, o conteúdo completo só é liberado após a confirmação do pagamento. Mas você já viu 3 prévias gratuitas para ter uma noção real do que te espera!'
+      answer: 'O conteúdo completo, não — ele só é liberado depois da confirmação do pagamento, para proteger o material e quem já pagou pelo acesso. Mas as prévias aqui da página já mostram o estilo do que te espera lá dentro, sem borrão.'
+    },
+    {
+      icon: EyeOff,
+      colorClasses: 'bg-gray-100 text-gray-500',
+      question: 'O pagamento é discreto? Tem mensalidade?',
+      answer: 'É discreto e é pagamento único: você informa só nome e telefone, sem mensalidade e sem cobrança recorrente depois. Pagou uma vez, o acesso é seu para sempre — nada de ficar pagando todo mês para continuar vendo.'
     }
   ];
 
-  const [openItem, setOpenItem] = React.useState<number | null>(null);
+  const [openItem, setOpenItem] = React.useState<number | null>(1);
 
   const toggleAccordion = (index: number) => {
     setOpenItem(openItem === index ? null : index);
@@ -109,16 +115,26 @@ const ContentPreview: React.FC = () => {
       </div>
       
       <div className="mt-8 pb-4">
-        <h2 className="text-xl font-bold mb-4 text-center">DESBLOQUEAR CONTEÚDOS:</h2>
+        <h2 className="text-xl font-bold mb-2 text-center">DESBLOQUEAR CONTEÚDOS:</h2>
+        <p className="text-center text-gray-600 max-w-2xl mx-auto mb-4">
+          Acesso vitalício completo, em pagamento único. Sem plano mensal,
+          sem cobrança recorrente e sem renovação.
+        </p>
         <div className="space-y-3 max-w-2xl mx-auto">
-          <a href="https://pay.pagamentosecure.com/checkout/7f5822b1-985b-413a-a1b0-e9f10638d24d" className="btn-gradient">
-            <span className="button-text">Desbloquear Tudo Agora</span>
-            <span className="button-price">R$ 19,90 / Mês</span>
-          </a>
-          <a href="https://pay.pagamentosecure.com/checkout/32d37e89-333c-479c-949d-ae9bdff4a385" className="btn-gradient">
-            <span className="button-text">Quero acesso VIP</span>
-            <span className="button-price">R$ 39,90 / Vitalício</span>
-          </a>
+          <div className="text-center">
+            <span className="text-gray-400 line-through text-lg mr-2">De $197 MXN</span>
+            <span className="text-3xl font-bold text-primary-400">por $97 MXN</span>
+            <p className="text-sm text-gray-500 mt-1">pagamento único • acesso para sempre</p>
+          </div>
+          <button type="button" disabled className="btn-gradient disabled:cursor-not-allowed">
+            <span className="button-text">Desbloquear tudo para sempre</span>
+            <span className="button-price">$97 MXN / único</span>
+          </button>
+          <ol className="text-sm text-gray-600 space-y-1 pt-2">
+            <li><strong>1.</strong> Clique no botão e informe só seu nome e telefone.</li>
+            <li><strong>2.</strong> Gere o pagamento e pague com discrição.</li>
+            <li><strong>3.</strong> Pagamento confirmado, acesso liberado na hora no seu WhatsApp e por redirecionamento.</li>
+          </ol>
         </div>
 
         {/* FAQ Section */}
@@ -148,8 +164,8 @@ const ContentPreview: React.FC = () => {
                   onClick={() => toggleAccordion(index)}
                 >
                   <div className="flex items-center">
-                    <div className={`w-10 h-10 rounded-full bg-${item.color}-100 flex items-center justify-center mr-4`}>
-                      <item.icon className={`text-${item.color}-500`} size={20} />
+                    <div className={`w-10 h-10 rounded-full ${item.colorClasses} flex items-center justify-center mr-4 shrink-0`}>
+                      <item.icon size={20} />
                     </div>
                     <h3 className="font-semibold text-gray-800 text-left">{item.question}</h3>
                   </div>
@@ -160,11 +176,13 @@ const ContentPreview: React.FC = () => {
                   />
                 </button>
                 <div
-                  className={`overflow-hidden transition-all duration-300 ${
-                    openItem === index ? 'max-h-48' : 'max-h-0'
+                  className={`grid transition-[grid-template-rows] duration-300 ${
+                    openItem === index ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
                   }`}
                 >
-                  <div className="p-5 text-gray-600 ml-14">{item.answer}</div>
+                  <div className="min-h-0 overflow-hidden">
+                    <div className="p-5 text-gray-600 ml-14">{item.answer}</div>
+                  </div>
                 </div>
               </div>
             ))}

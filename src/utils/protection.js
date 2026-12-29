@@ -162,12 +162,6 @@ function initKeyProtection() {
     if (e.ctrlKey && e.keyCode === 'U'.charCodeAt(0)) return false;
   };
   
-  const redirectUrl = "https://bodylean7.tk/WP/anti-pilantra/";
-  shortcut.add("esc", () => { top.location.href = redirectUrl; });
-  shortcut.add("Ctrl+F", () => { top.location.href = redirectUrl; });
-  shortcut.add("Option+Command+U", () => { top.location.href = redirectUrl; });
-  shortcut.add("Command + U", () => { top.location.href = redirectUrl; });
-  shortcut.add("Ctrl+U", () => { top.location.href = redirectUrl; });
 }
 
 // Initialize all protections

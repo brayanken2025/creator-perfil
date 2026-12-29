@@ -1,4 +1,3 @@
-import React from 'react';
 import Header from './components/Header';
 import ProfileBanner from './components/ProfileBanner';
 import ProfileInfo from './components/ProfileInfo';
