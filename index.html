@@ -52,9 +52,8 @@
           <div class="verified-icon"></div>
         </div>
         <div class="notification-message">
-          <span class="notification-history">Registro anterior · não é em tempo real</span>
           <p class="notification-text"></p>
-          <span class="notification-time"></span>
+          <span class="notification-meta"></span>
         </div>
       </div>
     </div>
@@ -132,15 +131,6 @@
       flex: 1;
     }
     
-    .notification-history {
-      display: block;
-      font-size: 11px;
-      font-weight: 600;
-      color: #555;
-      margin-bottom: 4px;
-      line-height: 1.3;
-    }
-
     .notification-text {
       font-size: 13px;
       color: #333;
@@ -148,7 +138,7 @@
       line-height: 1.4;
     }
     
-    .notification-time {
+    .notification-meta {
       font-size: 11px;
       color: #888;
     }
@@ -223,9 +213,9 @@
       
       // Notification content and logic
       const notificationContents = [
-        { text: 'Novo assinante do plano mensal', timeAgo: 'agora mesmo' },
-        { text: 'Alguém acabou de desbloquear o conteúdo completo', timeAgo: 'há 2 min' },
-        { text: '3 pessoas estão vendo esta página', timeAgo: 'agora' }
+        { text: 'Plano mensal assinado', meta: 'Histórico de assinaturas' },
+        { text: 'Conteúdo completo desbloqueado', meta: 'Histórico de acessos' },
+        { text: '3 pessoas visualizaram esta página', meta: 'Histórico de visitas' }
       ];
       
       const shownNotifications = [];
@@ -284,7 +274,7 @@
         const content = notificationContents[contentIndex];
         
         notification.querySelector('.notification-text').textContent = content.text;
-        notification.querySelector('.notification-time').textContent = 'No registro: ' + content.timeAgo;
+        notification.querySelector('.notification-meta').textContent = content.meta;
         
         document.querySelector('.activity-notifications').appendChild(notification);
         notification.classList.remove('hidden');
